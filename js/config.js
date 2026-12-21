@@ -370,8 +370,8 @@ window.PORTAFOLIO = {
   ],
   "reelsIA": [
     {
-      "titulo": "Vice City",
-      "detalle": "Dulcinea",
+      "titulo": "Gta 6 Dulcinea",
+      "detalle": "Dulcinea ",
       "video": "videos-ia/dulcinea-vice-city.mp4",
       "preview": "videos-ia/dulcinea-vice-city-preview.mp4",
       "poster": "videos-ia/dulcinea-vice-city.webp"
@@ -391,11 +391,25 @@ window.PORTAFOLIO = {
       "poster": "videos-ia/miranda-2.webp"
     },
     {
+      "titulo": "¿Red flag o no?",
+      "detalle": "Fuego Burger",
+      "video": "videos-ia/red-flag.mp4",
+      "preview": "videos-ia/red-flag-preview.mp4",
+      "poster": "videos-ia/red-flag.webp"
+    },
+    {
       "titulo": "Drinko Streamer",
       "detalle": "Drinko",
       "video": "videos-ia/drinko-streamer.mp4",
       "preview": "videos-ia/drinko-streamer-preview.mp4",
       "poster": "videos-ia/drinko-streamer.webp"
+    },
+    {
+      "titulo": "Masquerade",
+      "detalle": "Dulcinea",
+      "video": "videos-ia/dulcinea-masquerade.mp4",
+      "preview": "videos-ia/dulcinea-masquerade-preview.mp4",
+      "poster": "videos-ia/dulcinea-masquerade.webp"
     },
     {
       "titulo": "El robot de Fuego",
@@ -409,21 +423,24 @@ window.PORTAFOLIO = {
       "detalle": "Dulcinea",
       "video": "videos-ia/dulcinea-system-error.mp4",
       "preview": "videos-ia/dulcinea-system-error-preview.mp4",
-      "poster": "videos-ia/dulcinea-system-error.webp"
+      "poster": "videos-ia/dulcinea-system-error.webp",
+      "oculto": true
     },
     {
       "titulo": "Un mundial no se vive solo",
       "detalle": "Fuego Burger",
       "video": "videos-ia/fuego-mundial.mp4",
       "preview": "videos-ia/fuego-mundial-preview.mp4",
-      "poster": "videos-ia/fuego-mundial.webp"
+      "poster": "videos-ia/fuego-mundial.webp",
+      "oculto": true
     },
     {
       "titulo": "Noche de terror",
       "detalle": "Medallo Club",
       "video": "videos-ia/medallo-terror.mp4",
       "preview": "videos-ia/medallo-terror-preview.mp4",
-      "poster": "videos-ia/medallo-terror.webp"
+      "poster": "videos-ia/medallo-terror.webp",
+      "oculto": true
     },
     {
       "titulo": "Empezó este mes",
@@ -433,20 +450,6 @@ window.PORTAFOLIO = {
       "poster": "videos-ia/empezo-este-mes.webp"
     },
     {
-      "titulo": "Casa Fuego Barranquilla",
-      "detalle": "Fuego Burger",
-      "video": "videos-ia/barranquilla-apertura.mp4",
-      "preview": "videos-ia/barranquilla-apertura-preview.mp4",
-      "poster": "videos-ia/barranquilla-apertura.webp"
-    },
-    {
-      "titulo": "Masquerade",
-      "detalle": "Dulcinea",
-      "video": "videos-ia/dulcinea-masquerade.mp4",
-      "preview": "videos-ia/dulcinea-masquerade-preview.mp4",
-      "poster": "videos-ia/dulcinea-masquerade.webp"
-    },
-    {
       "titulo": "Algo raro está pasando",
       "detalle": "Fuego Burger",
       "video": "videos-ia/algo-raro-fuego.mp4",
@@ -454,18 +457,11 @@ window.PORTAFOLIO = {
       "poster": "videos-ia/algo-raro-fuego.webp"
     },
     {
-      "titulo": "¿Red flag o no?",
+      "titulo": "Casa Fuego Barranquilla",
       "detalle": "Fuego Burger",
-      "video": "videos-ia/red-flag.mp4",
-      "preview": "videos-ia/red-flag-preview.mp4",
-      "poster": "videos-ia/red-flag.webp"
-    },
-    {
-      "titulo": "¿Qué papa te representa?",
-      "detalle": "Fuego Burger",
-      "video": "videos-ia/papas-amor-amistad.mp4",
-      "preview": "videos-ia/papas-amor-amistad-preview.mp4",
-      "poster": "videos-ia/papas-amor-amistad.webp"
+      "video": "videos-ia/barranquilla-apertura.mp4",
+      "preview": "videos-ia/barranquilla-apertura-preview.mp4",
+      "poster": "videos-ia/barranquilla-apertura.webp"
     },
     {
       "titulo": "Papas con actitud",
@@ -473,6 +469,13 @@ window.PORTAFOLIO = {
       "video": "videos-ia/reel-papas.mp4",
       "preview": "videos-ia/reel-papas-preview.mp4",
       "poster": "videos-ia/reel-papas.webp"
+    },
+    {
+      "titulo": "¿Qué papa te representa?",
+      "detalle": "Fuego Burger",
+      "video": "videos-ia/papas-amor-amistad.mp4",
+      "preview": "videos-ia/papas-amor-amistad-preview.mp4",
+      "poster": "videos-ia/papas-amor-amistad.webp"
     }
   ],
   "miniaturas": [
