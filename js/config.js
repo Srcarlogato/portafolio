@@ -88,6 +88,11 @@ window.PORTAFOLIO = {
       "imagen": "flyers/gta-karina.webp"
     },
     {
+      "imagen": "flyers/stream-con-jh-animar-74821.webp",
+      "titulo": "STREAM CON JH ANIMAR",
+      "cliente": ""
+    },
+    {
       "titulo": "Stream con Manuel Turizo",
       "cliente": "Versión roja",
       "imagen": "flyers/manuel-turizo-rojo.webp"
