@@ -106,7 +106,7 @@ window.PORTAFOLIO = {
       "titulo": "IRL en Perro Negro",
       "fecha": "Kick · Cang5",
       "imagen": "flyers/perro-negro.webp",
-      "cliente": "Perro Negro"
+      "cliente": "Kick · CanG5"
     },
     {
       "titulo": "Puntuando árboles",
@@ -131,8 +131,8 @@ window.PORTAFOLIO = {
     },
     {
       "imagen": "flyers/cocinando2-4983.webp",
-      "titulo": "COCINANDO2",
-      "cliente": ""
+      "titulo": "Stream Concinando",
+      "cliente": "Kick · Cristorata7"
     },
     {
       "titulo": "Stream en Uruguay",
@@ -141,7 +141,7 @@ window.PORTAFOLIO = {
     },
     {
       "titulo": "Estrenando GTA VI",
-      "cliente": "Kick · King Tapias",
+      "cliente": "Kick · JoeTheBeast",
       "imagen": "flyers/gta-kingtapias-2.webp"
     },
     {
