@@ -152,7 +152,8 @@ window.PORTAFOLIO = {
     {
       "titulo": "Estrenando GTA VI",
       "cliente": "Kick · King Tapias",
-      "imagen": "flyers/gta-kingtapias.webp"
+      "imagen": "flyers/gta-kingtapias.webp",
+      "oculto": true
     },
     {
       "titulo": "Stream con Manuel Turizo",
@@ -650,7 +651,10 @@ window.PORTAFOLIO = {
       "h": 200
     },
     {
-      "nombre": "Tutaina Poblado"
+      "nombre": "Tutaina Eje Cafetero",
+      "logo": "img/clientes/tutaina-eje-cafetero-14370.webp",
+      "w": 633,
+      "h": 200
     }
   ],
   "servicios": [
