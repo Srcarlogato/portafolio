@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio — Flyers para discotecas, streams y animados</title>
+  <meta name="description" content="Diseño de flyers para discotecas, streams y flyers animados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js','is-loading');history.scrollRestoration='manual';</script>
+</head>
+<body>
+
+  <!-- ░░ Pantalla de carga ░░ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <img class="loader__logo-base" src="img/logo.png" alt="">
+        <img class="loader__logo-fill" src="img/logo.png" alt="">
+      </div>
+    </div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__count"><span>0</span>%</div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ░░ Barra superior ░░ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo"><img class="nav__mark" src="img/logo.png" alt="Logo"><span data-name></span></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#discotecas">Discotecas</a>
+      <a href="#streams">Streams</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#animados">Animados</a>
+      <a href="#ia">Videos IA</a>
+      <a href="#miniaturas">Miniaturas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contacto" class="btn btn--small magnetic"><span>Hablemos</span></a>
+  </header>
+
+  <main>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__kicker"><span class="dot"></span><span data-rol></span> · <span data-ciudad></span></p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span class="split" data-name></span></span>
+          <span class="hero__line hero__line--serif"><span class="split" data-apellido></span></span>
+        </h1>
+        <p class="hero__sub" data-frase></p>
+      </div>
+      <div class="hero__cue"><span>Desliza</span><i></i></div>
+    </section>
+
+    <!-- ░░ Filas de texto en movimiento ░░ -->
+    <section class="marquee" aria-label="Lo que hago">
+      <div class="marquee__row" data-dir="-1"><div class="marquee__track">
+        <span>Flyers para discotecas</span><b>✦</b><span class="serif">animados</span><b>✦</b><span>Streams</span><b>✦</b><span class="serif">estáticos</span><b>✦</b>
+      </div></div>
+      <div class="marquee__row marquee__row--accent" data-dir="1"><div class="marquee__track">
+        <span>Noches que se llenan</span><b>✦</b><span class="serif">directos que se ven grandes</span><b>✦</b>
+      </div></div>
+    </section>
+
+    <!-- ░░ Sobre mí ░░ -->
+    <section class="about" id="sobre-mi">
+      <p class="eyebrow">Sobre mí</p>
+      <p class="about__text reveal-words" data-sobre></p>
+      <div class="stats"></div>
+    </section>
+
+    <!-- ░░ Flyers de discoteca: carrusel 3D ░░ -->
+    <section class="disco" id="discotecas">
+      <div class="disco__ambient" aria-hidden="true"></div>
+      <header class="section-head">
+        <p class="eyebrow">01 — Estáticos</p>
+        <h2 class="section-title split-chars">Flyers <em>para</em> discotecas</h2>
+      </header>
+      <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Flyers de discoteca" tabindex="0"></div>
+      <div class="carousel__info">
+        <button class="arrow" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="carousel__caption"><strong></strong><span></span></div>
+        <button class="arrow" data-dir="1" aria-label="Siguiente">→</button>
+      </div>
+    </section>
+
+    <!-- ░░ Flyers de stream: scroll horizontal ░░ -->
+    <section class="streams" id="streams">
+      <div class="streams__pin">
+        <header class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">02 — Streams</p>
+            <h2 class="section-title split-chars">Flyers <em>para</em> streams</h2>
+          </div>
+          <p class="streams__hint">Sigue bajando →</p>
+        </header>
+        <div class="streams__track"></div>
+        <div class="streams__progress"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ░░ Diseños para marcas: las piezas llegan apiladas y se reparten al bajar ░░ -->
+    <section class="marcas" id="marcas">
+      <header class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">03 — Marcas</p>
+          <h2 class="section-title split-chars">Diseño <em>para</em> marcas</h2>
+        </div>
+        <p class="marcas__lead">Restaurantes, bebidas, cantinas y empresas que necesitan verse bien en redes.</p>
+      </header>
+      <div class="marcas__grid"></div>
+      <div class="ver-todos"><button class="btn btn--ghost magnetic" data-ver-todos="marcas"><span>Ver todos</span></button></div>
+    </section>
+
+    <!-- ░░ Flyers animados ░░ -->
+    <section class="animados" id="animados">
+      <header class="section-head">
+        <p class="eyebrow">04 — En movimiento</p>
+        <h2 class="section-title split-chars">Flyers <em>animados</em></h2>
+      </header>
+      <div class="animados__grid"></div>
+      <div class="ver-todos"><button class="btn btn--ghost magnetic" data-ver-todos="animados"><span>Ver todos</span></button></div>
+    </section>
+
+    <!-- ░░ Videos con IA: la pantalla se abre como un cine al bajar ░░ -->
+    <section class="ia" id="ia">
+      <header class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">05 — Inteligencia artificial</p>
+          <h2 class="section-title split-chars">Videos <em>con</em> IA</h2>
+        </div>
+        <p class="marcas__lead">Historias, comerciales y personajes creados con inteligencia artificial.</p>
+      </header>
+      <div class="ia__stage">
+        <div class="ia__screen">
+          <div class="ia__media"></div>
+          <div class="ia__info"><span class="ia__tag"><span class="dot"></span>IA</span><div><strong class="ia__title"></strong><span class="ia__detail"></span></div></div>
+          <button class="ia__sound" data-cursor="Ver" aria-label="Ver con sonido">🔊 Ver con sonido</button>
+        </div>
+      </div>
+      <div class="ia__rail">
+        <button class="ia__nav ia__nav--prev" aria-label="Video anterior">←</button>
+        <div class="ia__list"></div>
+        <button class="ia__nav ia__nav--next" aria-label="Video siguiente">→</button>
+      </div>
+
+      <!-- Reels verticales: todos del mismo tamaño -->
+      <div class="reels" id="ia-reels">
+        <header class="reels__head">
+          <h3 class="reels__title">Reels <em>con</em> IA</h3>
+          <p class="reels__lead">Comerciales verticales para redes, hechos con inteligencia artificial.</p>
+        </header>
+        <div class="reels__grid"></div>
+        <div class="ver-todos"><button class="btn btn--ghost magnetic" data-ver-todos="ia-reels"><span>Ver todos</span></button></div>
+      </div>
+    </section>
+
+    <!-- ░░ Miniaturas para YouTube: el muro llega inclinado y se endereza al bajar ░░ -->
+    <section class="miniaturas" id="miniaturas">
+      <header class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">06 — YouTube</p>
+          <h2 class="section-title split-chars">Miniaturas <em>que</em> dan clic</h2>
+        </div>
+        <p class="marcas__lead">Miniaturas para YouTube pensadas para destacar entre todos los videos.</p>
+      </header>
+      <div class="miniaturas__stage"><div class="miniaturas__grid"></div></div>
+    </section>
+
+    <!-- ░░ Clientes ░░ -->
+    <section class="clientes" aria-label="Clientes">
+      <p class="eyebrow">Han confiado en mí</p>
+      <div class="clientes__row"><div class="clientes__track"></div></div>
+    </section>
+
+    <!-- ░░ Servicios con línea que se dibuja ░░ -->
+    <section class="servicios" id="servicios">
+      <div class="servicios__bgword" aria-hidden="true">Servicios</div>
+      <header class="section-head">
+        <p class="eyebrow">07 — Qué hago</p>
+        <h2 class="section-title split-chars">Servicios</h2>
+      </header>
+      <div class="servicios__list">
+        <svg class="servicios__line" aria-hidden="true" preserveAspectRatio="none"><path class="servicios__path-bg"/><path class="servicios__path"/></svg>
+      </div>
+    </section>
+
+    <!-- ░░ Contacto ░░ -->
+    <section class="contacto" id="contacto">
+      <div class="contacto__glow" aria-hidden="true"></div>
+      <p class="eyebrow">Hablemos</p>
+      <h2 class="contacto__title split-chars">¿Hacemos tu <em>próximo</em> flyer?</h2>
+      <p class="contacto__sub">Cuéntame del evento o del directo. Te digo cómo lo hago, cuánto cuesta y cuándo te lo entrego.</p>
+      <div class="contacto__btns">
+        <a class="btn btn--big magnetic" data-wa target="_blank" rel="noopener"><span>Escríbeme por WhatsApp</span></a>
+        <a class="btn btn--ghost magnetic" data-ig target="_blank" rel="noopener"><span>Instagram</span></a>
+        <a class="btn btn--ghost magnetic" data-mail><span>Correo</span></a>
+      </div>
+    </section>
+
+    <!-- ░░ FAQ ░░ -->
+    <section class="faq" id="faq">
+      <header class="section-head">
+        <p class="eyebrow">08 — Dudas</p>
+        <h2 class="section-title split-chars">Preguntas <em>frecuentes</em></h2>
+      </header>
+      <div class="faq__list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span data-year></span> <span data-name></span> <span data-apellido></span></span>
+    <a href="#top">Volver arriba ↑</a>
+  </footer>
+
+  <!-- Visor a pantalla completa -->
+  <dialog class="galeria" data-lenis-prevent>
+    <button class="viewer__close galeria__close" aria-label="Cerrar">✕</button>
+    <header class="galeria__head">
+      <p class="eyebrow">02 — Streams</p>
+      <h2 class="section-title">Todos los flyers <em>para</em> streams</h2>
+    </header>
+    <div class="galeria__grid"></div>
+  </dialog>
+
+  <dialog class="viewer">
+    <button class="viewer__close" aria-label="Cerrar">✕</button>
+    <div class="viewer__stage"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/flyers-muestra.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
