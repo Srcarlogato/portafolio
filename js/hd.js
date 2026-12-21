@@ -3,6 +3,7 @@ window.PORTAFOLIO_HD = [
  "animados/aquelarre",
  "animados/hoy-lunes",
  "animados/nacional-vs-medellin",
+ "animados/stream-con-jh-animado-74304",
  "animados/viernes-de-banda",
  "animados/viernes-de-banda-27-post-5613",
  "videos-ia/agropecuario",

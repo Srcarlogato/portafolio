@@ -531,6 +531,14 @@ window.PORTAFOLIO = {
   ],
   "flyersAnimados": [
     {
+      "video": "animados/stream-con-jh-animado-74304.mp4",
+      "preview": "animados/stream-con-jh-animado-74304-preview.mp4",
+      "poster": "animados/stream-con-jh-animado-74304.webp",
+      "titulo": "STREAM CON JH ANIMADO",
+      "cliente": "",
+      "fecha": ""
+    },
+    {
       "titulo": "Aquelarre",
       "cliente": "Cantina 70",
       "fecha": "Noche de brujas",
@@ -555,7 +563,8 @@ window.PORTAFOLIO = {
       "poster": "animados/viernes-de-banda-27-post-5613.webp",
       "titulo": "VIERNES DE BANDA 27 POST",
       "cliente": "",
-      "fecha": ""
+      "fecha": "",
+      "oculto": true
     },
     {
       "titulo": "Clásico Paisa",
