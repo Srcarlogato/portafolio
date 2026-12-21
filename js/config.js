@@ -89,8 +89,8 @@ window.PORTAFOLIO = {
     },
     {
       "imagen": "flyers/stream-con-jh-animar-74821.webp",
-      "titulo": "STREAM CON JH ANIMAR",
-      "cliente": ""
+      "titulo": "Stream con JH DE LA CRUZ",
+      "cliente": "Kick · Yefrinson"
     },
     {
       "titulo": "Stream con Manuel Turizo",
