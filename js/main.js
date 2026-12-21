@@ -362,8 +362,10 @@
 
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     .to('.hero__content', { yPercent: 35, scale: 0.86, opacity: 0, ease: 'none' }, 0)
-    .to('.hero__glow', { scale: 1.6, opacity: 0, ease: 'none' }, 0);
-  floats.forEach((f) => {
+    .to('.hero__glow', movil ? { opacity: 0, ease: 'none' } : { scale: 1.6, opacity: 0, ease: 'none' }, 0)
+    // en celular los flyers solo suben, todos en una misma animación: es lo más barato para el teléfono
+    .to(movil ? floats : [], { y: (i, f) => -70 * f.dataset.speed, ease: 'none', force3D: true, immediateRender: false }, 0);
+  if (!movil) floats.forEach((f) => {
     gsap.to(f, { yPercent: -120 * f.dataset.speed, rotate: `+=${f.dataset.speed * 10}`, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   });
   // …y se inclinan con el mouse
@@ -385,6 +387,7 @@
     const tween = gsap.fromTo(track, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration, ease: 'none', repeat: -1 });
     tween.totalTime(duration * 500); // margen para poder ir hacia atrás
     loops.push(tween);
+    new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting), { rootMargin: '100px' }).observe(track.parentElement);
   }
   $$('.marquee__row').forEach((row) => infiniteRow($('.marquee__track', row), +row.dataset.dir, 28));
   infiniteRow($('.clientes__track'), -1, 32);
@@ -394,6 +397,7 @@
     start: 0, end: 'max',
     onUpdate(self) {
       const v = self.getVelocity();
+      if (movil) return; // en celular van a velocidad constante
       if (self.direction) lastDir = self.direction;
       const speed = (1 + Math.min(Math.abs(v) / 220, 7)) * lastDir;
       loops.forEach((t) => gsap.to(t, { timeScale: speed, duration: 0.2, overwrite: true, onComplete: () => gsap.to(t, { timeScale: lastDir, duration: 1, overwrite: true }) }));
@@ -548,10 +552,24 @@
     });
     $$('.stream-card').forEach((card) => {
       const img = $('img', card);
-      gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horizontal, start: 'left right', end: 'right left', scrub: true } });
-      gsap.from(card, { rotate: 4, y: 60, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horizontal, start: 'left 105%', end: 'left 60%', scrub: true } });
+      if (!movil) gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horizontal, start: 'left right', end: 'right left', scrub: true } });
+      if (!movil) gsap.from(card, { rotate: 4, y: 60, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horizontal, start: 'left 105%', end: 'left 60%', scrub: true } });
       card.addEventListener('click', () => openViewer(`<img src="${img.src}" alt="">`));
     });
+    // Las imágenes se cargan todas al acercarse, para que ninguna salga en negro al deslizar
+    const cerca = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      $$('img', track).forEach((i) => (i.loading = 'eager'));
+      cerca.disconnect();
+    }, { rootMargin: '1200px 0px' });
+    cerca.observe($('.streams'));
+    // Si el ancho de la fila cambia, se recalcula el recorrido para llegar siempre hasta el final
+    let anchoFila = track.offsetWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(track.offsetWidth - anchoFila) < 2) return;
+      anchoFila = track.offsetWidth;
+      ScrollTrigger.refresh();
+    }).observe(track);
     // La tarjeta final entra girando un poco más fuerte, como cierre
     const end = $('.stream-end');
     gsap.from(end, { rotate: 8, y: 90, scale: 0.85, opacity: 0, ease: 'none', scrollTrigger: { trigger: end, containerAnimation: horizontal, start: 'left 105%', end: 'left 80%', scrub: true } });
