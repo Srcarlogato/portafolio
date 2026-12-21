@@ -43,7 +43,27 @@
       <a href="#faq">FAQ</a>
     </nav>
     <a href="#contacto" class="btn btn--small magnetic"><span>Hablemos</span></a>
+    <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
+
+  <!-- Menú para celular y pantallas angostas -->
+  <div class="menu" id="menu" inert>
+    <nav class="menu__links" aria-label="Menú">
+      <a href="#discotecas">Discotecas</a>
+      <a href="#streams">Streams</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#animados">Animados</a>
+      <a href="#ia">Videos IA</a>
+      <a href="#miniaturas">Miniaturas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="btn" data-wa target="_blank" rel="noopener"><span>WhatsApp</span></a>
+      <a class="btn btn--ghost" data-ig target="_blank" rel="noopener"><span>Instagram</span></a>
+      <a class="btn btn--ghost" data-mail><span>Correo</span></a>
+    </div>
+  </div>
 
   <main>
 
@@ -242,6 +262,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/hd.js"></script>
   <script src="js/flyers-muestra.js"></script>
   <script src="js/main.js"></script>
 </body>

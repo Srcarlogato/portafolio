@@ -5,12 +5,30 @@
 
 (() => {
   const C = window.PORTAFOLIO;
+
+  // Calidad de video (se cambia en el panel). En «hd» se usan las versiones 1080p de los
+  // videos que la tienen; en celular la vista previa sigue siendo la liviana para que no se trabe.
+  (() => {
+    const HD = new Set(window.PORTAFOLIO_HD || []);
+    // ?calidad=hd o ?calidad=normal en la dirección permite probar sin guardar
+    const calidad = new URLSearchParams(location.search).get('calidad') || C.calidadVideo;
+    if (calidad !== 'hd' || !HD.size) return;
+    const movil = matchMedia('(max-width: 767px)').matches;
+    Object.values(C).forEach((lista) => Array.isArray(lista) && lista.forEach((it) => {
+      if (!it || typeof it.video !== 'string') return;
+      const b = it.video.replace(/\.mp4$/, '');
+      if (!HD.has(b)) return;
+      it.video = b + '-hd.mp4';
+      if (!movil) it.preview = b + '-hd-preview.mp4';
+    }));
+  })();
   // Lo que marcaste como oculto en el panel no sale en la página
   Object.keys(C).forEach((k) => { if (Array.isArray(C[k])) C[k] = C[k].filter((x) => !(x && x.oculto)); });
   const { gsap, ScrollTrigger, Lenis } = window;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const movil = matchMedia('(max-width: 700px)').matches; // en celular se aligeran videos y desenfoques
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const muestra = window.flyerMuestra;
   const imgVertical = (f, i) => f.imagen || (muestra ? muestra.vertical(f, i) : '');
@@ -111,7 +129,7 @@
 
   // Reels con IA (verticales): se ven 5 y el resto con "Ver todos"
   const reels = C.reelsIA || [];
-  const limiteReels = 5;
+  const limiteReels = matchMedia('(max-width: 640px)').matches ? 6 : 5; // filas completas también en celular
   if (!reels.length) $('#ia-reels')?.remove();
   else {
     $('.reels__grid').innerHTML = reels.map((r, i) => `<button class="reel${i >= limiteReels ? ' is-extra' : ''}" data-i="${i}" data-cursor="Ver" aria-label="Ver ${esc(r.titulo)}">
@@ -240,12 +258,29 @@
   });
   const spy = new IntersectionObserver(
     (entries) => entries.forEach(({ target, isIntersecting }) => {
-      const link = $(`.nav__links a[href="#${target.id}"]`);
-      if (link) isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+      $$(`.nav__links a[href="#${target.id}"], .menu__links a[href="#${target.id}"]`).forEach((link) =>
+        isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
     }),
     { rootMargin: '-50% 0px -50% 0px' }
   );
   $$('.nav__links a').forEach((a) => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+
+  // Menú de celular: baja como cortina, bloquea el scroll y se cierra al escoger una sección
+  const menu = $('#menu'), boton = $('.nav__toggle');
+  const abrirMenu = (abrir) => {
+    document.documentElement.classList.toggle('menu-open', abrir);
+    boton.setAttribute('aria-expanded', abrir);
+    boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    menu.inert = !abrir;
+    abrir ? lenis.stop() : lenis.start();
+  };
+  boton.addEventListener('click', () => abrirMenu(!document.documentElement.classList.contains('menu-open')));
+  // en captura: el scroll se desbloquea antes de que el enlace empiece a moverlo
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); }, true);
+  $('.nav__logo').addEventListener('click', () => abrirMenu(false), true);
+  $('.nav .btn').addEventListener('click', () => abrirMenu(false), true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.inert) { abrirMenu(false); boton.focus(); } });
+  matchMedia('(min-width: 1181px)').addEventListener('change', (e) => { if (e.matches && !menu.inert) abrirMenu(false); });
 
   /* ───────── 5. Cursor personalizado ───────── */
 
@@ -422,7 +457,7 @@
         card.style.width = W + 'px';
         card.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg)`;
         card.style.opacity = Math.max(0, Math.min(1, (3.2 - a) * 1.4));
-        card.style.filter = `brightness(${Math.max(0.35, 1 - a * 0.28)}) blur(${Math.max(0, a - 0.55) * 1.6}px)`;
+        card.style.filter = `brightness(${Math.max(0.35, 1 - a * 0.28)})${movil ? '' : ` blur(${Math.max(0, a - 0.55) * 1.6}px)`}`;
         card.style.zIndex = Math.round(100 - a * 10);
       });
       const now = mod(Math.round(state.phase));
@@ -603,7 +638,7 @@
       const v = lista[i];
       const poster = v.poster || v.imagen || $('.ia-item[data-i="' + i + '"] img')?.src || '';
       media.innerHTML = v.video
-        ? `<video class="ia__blur" src="${esc(v.preview || v.video)}" muted loop playsinline autoplay></video><video src="${esc(v.preview || v.video)}" muted loop playsinline autoplay ${poster ? `poster="${esc(poster)}"` : ''}></video>`
+        ? `${matchMedia('(max-width: 700px)').matches ? '' : `<video class="ia__blur" src="${esc(v.preview || v.video)}" muted loop playsinline autoplay></video>`}<video src="${esc(v.preview || v.video)}" muted loop playsinline autoplay ${poster ? `poster="${esc(poster)}"` : ''}></video>`
         : `<img class="ia__blur" src="${poster}" alt=""><img src="${poster}" alt="">`;
       $('.ia__title').textContent = v.titulo || '';
       $('.ia__detail').textContent = v.detalle || '';
@@ -650,7 +685,8 @@
     const grid = $('.miniaturas__grid');
     const items = $$('.mini', grid);
     if (!items.length) return;
-    gsap.fromTo(grid,
+    // en celular es una fila que se desliza con el dedo: no se inclina
+    if (!matchMedia('(max-width: 560px)').matches) gsap.fromTo(grid,
       { rotateX: 38, rotateZ: -7, scale: 0.86, yPercent: 6 },
       { rotateX: 0, rotateZ: 0, scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.miniaturas__stage', start: 'top 95%', end: 'top 25%', scrub: 1 } });
     gsap.from(items, { opacity: 0, y: 60, duration: 1, ease: 'expo.out', stagger: { each: 0.07, from: 'center' }, scrollTrigger: { trigger: grid, start: 'top 85%' } });
@@ -669,8 +705,9 @@
     // Los videos solo cargan y se reproducen cuando se ven
     const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-    }), { rootMargin: '200px 0px' });
-    $$('video[data-src]').forEach((v) => io.observe(v));
+    }), movil ? { threshold: 0.4 } : { rootMargin: '200px 0px' });
+    // en celular solo se mueven los que se ven, y la lista de Videos IA se queda con su portada
+    $$('video[data-src]').forEach((v) => { if (!(movil && v.closest('.ia-item'))) io.observe(v); });
 
     inners.forEach((el) => {
       if (!isTouch) {
