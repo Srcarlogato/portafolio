@@ -297,8 +297,8 @@ window.PORTAFOLIO = {
   ],
   "videosIA": [
     {
-      "titulo": "Viaje a Argentina",
-      "detalle": "Intro animada hecha con IA",
+      "titulo": "Navigang · Viaje a Argentina",
+      "detalle": "Intro animada para kick hecha con IA",
       "video": "videos-ia/intro-argentina.mp4",
       "preview": "videos-ia/intro-argentina-preview.mp4",
       "poster": "videos-ia/intro-argentina.webp"
