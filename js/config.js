@@ -534,9 +534,9 @@ window.PORTAFOLIO = {
       "video": "animados/stream-con-jh-animado-74304.mp4",
       "preview": "animados/stream-con-jh-animado-74304-preview.mp4",
       "poster": "animados/stream-con-jh-animado-74304.webp",
-      "titulo": "STREAM CON JH ANIMADO",
-      "cliente": "",
-      "fecha": ""
+      "titulo": "Stream con JH DE LA CRUZ",
+      "cliente": "Kick · Yefrinson",
+      "fecha": "Stream"
     },
     {
       "titulo": "Aquelarre",
